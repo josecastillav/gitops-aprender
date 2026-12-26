@@ -17,6 +17,17 @@ spec:
           image: ghcr.io/stefanprodan/podinfo:7.1.0
           ports:
             - containerPort: 9898
+          volumeMounts:
+            - name: secretos
+              mountPath: /mnt/secretos
+              readOnly: true
+      volumes:
+        - name: secretos
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: web-keyvault
 ---
 apiVersion: v1
 kind: Service
