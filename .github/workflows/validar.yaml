@@ -12,4 +12,4 @@ jobs:
         run: |
           curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar xz
       - name: Validar manifiestos
-        run: ./kubeconform -strict -summary -skip SecretProviderClass app/
+        run: ./kubeconform -strict -summary -skip SecretProviderClass,Gateway,HTTPRoute app/ banco/
