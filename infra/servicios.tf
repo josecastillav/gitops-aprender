@@ -54,8 +54,15 @@ resource "azurerm_key_vault" "banco" {
   sku_name                   = "standard"
   rbac_authorization_enabled = true
   soft_delete_retention_days = 7
-}
+  #}
 
+  # Solo la red interna y mi IP de administrador
+  network_acls {
+    default_action = "Deny"
+    bypass         = "AzureServices"
+    ip_rules       = ["${var.mi_ip}/32"]
+  }
+}
 resource "azurerm_role_assignment" "admin_kv" {
   scope                = azurerm_key_vault.banco.id
   role_definition_name = "Key Vault Administrator"
