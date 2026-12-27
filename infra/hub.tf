@@ -94,6 +94,7 @@ resource "azurerm_firewall_policy_rule_collection_group" "aks" {
       source_addresses = ["10.20.1.0/24"]
       destination_fqdns = [
         "github.com",
+        "pypi.org",
         "ghcr.io",
         "pkg-containers.githubusercontent.com",
         "quay.io",
