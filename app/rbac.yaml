@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lector
+  namespace: default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: solo-ver
+  namespace: default
+rules:
+  - apiGroups: ["", "apps"]
+    resources: ["pods", "pods/log", "services", "deployments"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: lector-solo-ver
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: lector
+    namespace: default
+roleRef:
+  kind: Role
+  name: solo-ver
+  apiGroup: rbac.authorization.k8s.io
