@@ -17,7 +17,7 @@ resource "azurerm_log_analytics_workspace" "banco" {
   location            = local.region
   sku                 = "PerGB2018"
   retention_in_days   = 30
-  daily_quota_gb      = 1
+  daily_quota_gb      = 2
 }
 
 resource "azurerm_kubernetes_cluster" "banco" {
@@ -113,7 +113,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "usuario" {
   zones                 = ["1", "2", "3"]
   auto_scaling_enabled  = true
   min_count             = 1
-  max_count             = 3
+  max_count             = 2
 
   upgrade_settings {
     max_surge = "10%"
