@@ -112,7 +112,6 @@ resource "azurerm_firewall_policy_rule_collection_group" "aks" {
       name             = "servicios-de-azure"
       source_addresses = ["10.20.1.0/24"]
       destination_fqdns = [
-        "*.vault.azure.net",
         "login.microsoftonline.com",
         "management.azure.com",
         "*.blob.core.windows.net",
@@ -133,28 +132,6 @@ resource "azurerm_firewall_policy_rule_collection_group" "aks" {
       }
     }
 
-    # Lista que pide la documentacion de AKS Backup.
-    rule {
-      name             = "respaldo"
-      source_addresses = ["10.20.1.0/24"]
-      destination_fqdns = [
-        "*.microsoft.com",
-        "*.azure.com",
-        "*.digicert.com",
-        "*.geotrust.com",
-        "ocsp.msocsp.com",
-        "gcs.prod.monitoring.core.windows.net",
-        "*.prod.warm.ingest.monitor.core.windows.net",
-      ]
-      protocols {
-        type = "Http"
-        port = 80
-      }
-      protocols {
-        type = "Https"
-        port = 443
-      }
-    }
   }
 }
 
